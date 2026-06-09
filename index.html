@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Podomoro Focus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="timer-panel" aria-labelledby="app-title">
+      <div class="brand-row">
+        <div>
+          <p class="eyebrow">Focus timer</p>
+          <h1 id="app-title">Podomoro</h1>
+        </div>
+        <div class="session-count" aria-label="จำนวนรอบที่สำเร็จ">
+          <span id="sessionCount">0</span>
+          <small>รอบ</small>
+        </div>
+      </div>
+
+      <div class="mode-tabs" role="tablist" aria-label="เลือกโหมดจับเวลา">
+        <button class="mode-btn active" type="button" data-mode="focus">โฟกัส</button>
+        <button class="mode-btn" type="button" data-mode="short">พักสั้น</button>
+        <button class="mode-btn" type="button" data-mode="long">พักยาว</button>
+      </div>
+
+      <div class="clock-wrap" aria-live="polite">
+        <svg class="progress-ring" viewBox="0 0 220 220" aria-hidden="true">
+          <circle class="track" cx="110" cy="110" r="98"></circle>
+          <circle class="progress" id="progressRing" cx="110" cy="110" r="98"></circle>
+        </svg>
+        <div class="time-display">
+          <span id="timeText">25:00</span>
+          <small id="modeLabel">เวลาฝึกโฟกัส</small>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="primary-btn" id="startPauseBtn" type="button">เริ่ม</button>
+        <button class="icon-btn" id="resetBtn" type="button" aria-label="รีเซ็ตเวลา" title="รีเซ็ต">↺</button>
+        <button class="icon-btn" id="skipBtn" type="button" aria-label="ข้ามไปโหมดถัดไป" title="ข้าม">→</button>
+      </div>
+    </section>
+
+    <aside class="side-panel" aria-label="รายการงานและตั้งค่า">
+      <section class="task-box">
+        <div class="section-heading">
+          <h2>งานที่ทำตอนนี้</h2>
+          <span id="taskTotal">0 งาน</span>
+        </div>
+        <form class="task-form" id="taskForm">
+          <input id="taskInput" type="text" maxlength="70" placeholder="เพิ่มงาน เช่น อ่านบทที่ 1" aria-label="ชื่องาน">
+          <button type="submit">เพิ่ม</button>
+        </form>
+        <ul class="task-list" id="taskList" aria-label="รายการงาน"></ul>
+      </section>
+
+      <section class="settings-box">
+        <div class="section-heading">
+          <h2>ตั้งเวลา</h2>
+          <button class="text-btn" id="restoreBtn" type="button">ค่าเดิม</button>
+        </div>
+        <label>
+          <span>โฟกัส</span>
+          <input id="focusInput" type="number" min="5" max="90" value="25">
+        </label>
+        <label>
+          <span>พักสั้น</span>
+          <input id="shortInput" type="number" min="1" max="30" value="5">
+        </label>
+        <label>
+          <span>พักยาว</span>
+          <input id="longInput" type="number" min="5" max="60" value="15">
+        </label>
+      </section>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
